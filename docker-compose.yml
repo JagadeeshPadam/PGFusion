@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: ankane/pgvector:latest
+    container_name: pgfusion_db
+    environment:
+      POSTGRES_USER: pgfusion_user
+      POSTGRES_PASSWORD: pgfusion_password
+      POSTGRES_DB: pgfusion
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d
+    restart: always
+
+volumes:
+  pgdata:
